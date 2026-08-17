@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+    <TextView android:id="@+id/timerText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="00:00" android:textSize="52sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="12dp" android:text="Готов к записи" android:textSize="18sp"/>
+    <Button android:id="@+id/startButton" android:layout_width="match_parent" android:layout_height="65dp" android:layout_marginTop="36dp" android:text="🔴 НАЧАТЬ ЗАПИСЬ" android:textSize="18sp"/>
+    <Button android:id="@+id/importantButton" android:layout_width="match_parent" android:layout_height="75dp" android:layout_marginTop="16dp" android:text="⭐ ВАЖНО" android:textSize="20sp"/>
+    <Button android:id="@+id/stopButton" android:layout_width="match_parent" android:layout_height="65dp" android:layout_marginTop="16dp" android:text="■ ОСТАНОВИТЬ" android:textSize="18sp"/>
+</LinearLayout>

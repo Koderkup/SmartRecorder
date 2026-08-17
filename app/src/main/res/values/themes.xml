@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Цвета -->
+        <item name="colorPrimary">#6750A4</item>
+        <item name="colorPrimaryVariant">#4F378B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#6750A4</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#6750A4</item>
+        <item name="android:colorAccent">#6750A4</item>
 
-    <style name="Theme.SmartRecorder" parent="android:Theme.Material.Light.NoActionBar" />
+        <!-- Шрифт -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <!-- Строка состояния -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+
+        <!-- Фон по умолчанию -->
+        <item name="android:windowBackground">@color/white</item>
+    </style>
 </resources>
