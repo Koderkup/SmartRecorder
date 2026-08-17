@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools" >
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ========== РАЗРЕШЕНИЯ ========== -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -10,19 +16,44 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SmartRecorder" >
+        android:theme="@style/AppTheme"
+        tools:targetApi="31">
+
+        <!-- ========== ГЛАВНАЯ АКТИВНОСТЬ ========== -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.SmartRecorder"
-            android:windowSoftInputMode="adjustResize" >
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ========== ДРУГИЕ АКТИВНОСТИ ========== -->
+        <activity
+            android:name=".ProjectActivity"
+            android:exported="false"
+            android:label="Проекты" />
+
+        <activity
+            android:name=".RecorderActivity"
+            android:exported="false"
+            android:label="Запись" />
+
+        <activity
+            android:name=".PlayerActivity"
+            android:exported="false"
+            android:label="Плеер" />
+
+        <!-- ========== СЕРВИС ЗАПИСИ ========== -->
+        <service
+            android:name=".RecordingService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
     </application>
 
 </manifest>
