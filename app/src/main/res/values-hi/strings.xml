@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">स्मार्ट रिकॉर्डर</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">प्रोजेक्ट हटाएं?</string>
+    <string name="delete_project_message">"%1$s" और इसके अंदर की सभी प्रविष्टियाँ हटा दी जाएँगी।</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete">हटाएं</string>
+    <string name="new_project_title">नया प्रोजेक्ट</string>
+    <string name="new_project_hint">प्रोजेक्ट का नाम</string>
+    <string name="create">बनाएं</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">टाइमकोड हटाएं?</string>
+    <string name="delete_marker_message">क्षण %1$s हटा दिया जाएगा।</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">रिकॉर्डिंग हटाएं?</string>
+    <string name="delete_recording_message">"%1$s" और इसके सभी टाइमकोड हटा दिए जाएंगे।</string>
+    <string name="important_mark_format">⭐ महत्वपूर्ण: %1$s</string>
+    <string name="recording_status">🔴 रिकॉर्डिंग जारी है</string>
+    <string name="ready_to_record">रिकॉर्ड करने के लिए तैयार</string>
+    <string name="recording_name_prefix">रिकॉर्डिंग %1$d</string>
+    <string name="recording_saved">✅ रिकॉर्डिंग सहेजी गई</string>
+    <string name="stop">रुकें</string>
+    <string name="start_recording">रिकॉर्डिंग शुरू करें</string>
+    <string name="important">महत्वपूर्ण</string>
+    <string name="rename_marker_title">टाइमकोड का नाम बदलें</string>
+    <string name="marker_label_hint">लेबल</string>
+    <string name="save">सहेजें</string>
+    <string name="marker_list_header">⭐ टाइमकोड</string>
+    <string name="rename_recording_title">रिकॉर्डिंग का नाम बदलें</string>
+    <string name="recording_name_hint">रिकॉर्डिंग का नाम</string>
+    <string name="rename_project_title">प्रोजेक्ट का नाम बदलें</string>
+    <string name="project_name_hint">प्रोजेक्ट का नाम</string>
+    <string name="return_btn">वापस</string>
+    <string name="timer_zero">00:00</string>
+    <string name="recording_fab_format">● %1$s</string>
+</resources>

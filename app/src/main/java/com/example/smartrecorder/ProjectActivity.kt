@@ -1,7 +1,11 @@
 package com.example.smartrecorder
 
-import android.content.Intent
+import android.content.*
 import android.os.Bundle
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.SystemClock
 import android.view.Gravity
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
@@ -10,7 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.smartrecorder.data.AppDatabase
 import com.example.smartrecorder.data.Recording
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -22,10 +26,36 @@ class ProjectActivity : AppCompatActivity() {
     private lateinit var db: AppDatabase
 
     private lateinit var recordingsContainer: LinearLayout
+    private lateinit var fab: ExtendedFloatingActionButton
 
     private var projectId = 0L
 
     private var loadJob: Job? = null
+
+    private var recordingService: RecordingService? = null
+    private var bound = false
+    private val handler = Handler(Looper.getMainLooper())
+
+    private val connection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+            val binder = service as RecordingService.LocalBinder
+            recordingService = binder.getService()
+            bound = true
+            updateFab()
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            bound = false
+            recordingService = null
+        }
+    }
+
+    private val timerRunnable = object : Runnable {
+        override fun run() {
+            updateFab()
+            handler.postDelayed(this, 1000)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,9 +86,8 @@ class ProjectActivity : AppCompatActivity() {
                 R.id.recordingsContainer
             )
 
-        findViewById<FloatingActionButton>(
-            R.id.newRecordingButton
-        ).setOnClickListener {
+        fab = findViewById(R.id.newRecordingButton)
+        fab.setOnClickListener {
 
             val intent = Intent(
                 this,
@@ -72,6 +101,32 @@ class ProjectActivity : AppCompatActivity() {
 
             startActivity(intent)
         }
+    }
+
+    private fun updateFab() {
+        val service = recordingService
+        if (service != null && service.isRecording()) {
+            val elapsed = SystemClock.elapsedRealtime() - service.startElapsed
+            fab.text = getString(R.string.recording_fab_format, formatDuration(elapsed))
+        } else {
+            fab.setText(R.string.start_recording)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val intent = Intent(this, RecordingService::class.java)
+        bindService(intent, connection, BIND_AUTO_CREATE)
+        handler.post(timerRunnable)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (bound) {
+            unbindService(connection)
+            bound = false
+        }
+        handler.removeCallbacks(timerRunnable)
     }
 
     override fun onResume() {

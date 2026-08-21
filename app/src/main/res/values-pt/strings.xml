@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Gravador Inteligente</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">Excluir o projeto?</string>
+    <string name="delete_project_message">"%1$s" e todas as entradas dentro dele serão excluídas.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Excluir</string>
+    <string name="new_project_title">Novo projeto</string>
+    <string name="new_project_hint">Nome do projeto</string>
+    <string name="create">Criar</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">Remover código de tempo?</string>
+    <string name="delete_marker_message">O momento %1$s será excluído.</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">Excluir gravação?</string>
+    <string name="delete_recording_message">"%1$s" e todos os seus códigos de tempo serão removidos.</string>
+    <string name="important_mark_format">⭐ Importante: %1$s</string>
+    <string name="recording_status">🔴 Gravação em andamento</string>
+    <string name="ready_to_record">Pronto para gravar</string>
+    <string name="recording_name_prefix">Gravação %1$d</string>
+    <string name="recording_saved">✅ Gravação salva</string>
+    <string name="stop">Parar</string>
+    <string name="start_recording">INICIAR GRAVAÇÃO</string>
+    <string name="important">IMPORTANTE</string>
+    <string name="rename_marker_title">Renomear Código de Tempo</string>
+    <string name="marker_label_hint">Rótulo</string>
+    <string name="save">Salvar</string>
+    <string name="marker_list_header">⭐ Códigos de Tempo</string>
+    <string name="rename_recording_title">Renomear Gravação</string>
+    <string name="recording_name_hint">Nome da gravação</string>
+    <string name="rename_project_title">Renomear Projeto</string>
+    <string name="project_name_hint">Nome do projeto</string>
+    <string name="return_btn">Voltar</string>
+    <string name="timer_zero">00:00</string>
+    <string name="recording_fab_format">● %1$s</string>
+</resources>
