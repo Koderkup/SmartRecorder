@@ -16,6 +16,8 @@
     <string name="delete_recording_message">"%1$s" y todas sus marcas de tiempo serán eliminadas.</string>
     <string name="important_mark_format">⭐ Importante: %1$s</string>
     <string name="recording_status">🔴 Grabando</string>
+    <string name="ready_to_record">Listo para grabar</string>
+    <string name="timer_zero">00:00</string>
     <string name="recording_name_prefix">Grabación %1$d</string>
     <string name="recording_saved">✅ Grabación guardada</string>
     <string name="stop">Detener</string>

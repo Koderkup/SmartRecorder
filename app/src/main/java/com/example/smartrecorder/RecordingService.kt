@@ -24,6 +24,7 @@ class RecordingService : Service() {
 
         const val EXTRA_FILE_PATH = "file_path"
         const val EXTRA_MARK_MS = "mark_ms"
+        const val EXTRA_PROJECT_ID = "project_id"
 
         const val CHANNEL_ID = "recording"
         const val NOTIFICATION_ID = 1001
@@ -31,6 +32,8 @@ class RecordingService : Service() {
 
     private var recorder: MediaRecorder? = null
     var startElapsed = 0L
+        private set
+    var projectId = 0L
         private set
     private var filePath: String? = null
     private val markers = mutableListOf<MarkerData>()
@@ -57,7 +60,10 @@ class RecordingService : Service() {
     ): Int {
 
         when (intent?.action) {
-            ACTION_START -> startRecording()
+            ACTION_START -> {
+                val id = intent.getLongExtra(EXTRA_PROJECT_ID, 0L)
+                startRecording(id)
+            }
             ACTION_MARK -> mark()
             ACTION_STOP -> stopRecording()
         }
@@ -65,10 +71,11 @@ class RecordingService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun startRecording() {
+    private fun startRecording(id: Long) {
 
         if (recorder != null) return
 
+        projectId = id
         val file = File(
             filesDir,
             "rec_${System.currentTimeMillis()}.m4a"
@@ -137,6 +144,7 @@ class RecordingService : Service() {
                 Intent(RecorderActivity.ACTION_FINISHED).apply {
                     setPackage(packageName)
                     putExtra(EXTRA_FILE_PATH, path)
+                    putExtra(EXTRA_PROJECT_ID, projectId)
                     putExtra("duration", duration)
                     
                     val positions = markers.map { it.positionMs }.toLongArray()

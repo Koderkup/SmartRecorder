@@ -16,6 +16,8 @@
     <string name="delete_recording_message">"%1$s" and all its timecodes will be removed.</string>
     <string name="important_mark_format">⭐ Important: %1$s</string>
     <string name="recording_status">🔴 Recording in progress</string>
+    <string name="ready_to_record">Ready to record</string>
+    <string name="timer_zero">00:00</string>
     <string name="recording_name_prefix">Recording %1$d</string>
     <string name="recording_saved">✅ Recording Saved</string>
     <string name="stop">Stop</string>

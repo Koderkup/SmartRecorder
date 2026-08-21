@@ -16,6 +16,8 @@
     <string name="delete_recording_message">"%1$s" und alle zugehörigen Zeitstempel werden entfernt.</string>
     <string name="important_mark_format">⭐ Wichtig: %1$s</string>
     <string name="recording_status">🔴 Aufnahme läuft</string>
+    <string name="ready_to_record">Bereit zur Aufnahme</string>
+    <string name="timer_zero">00:00</string>
     <string name="recording_name_prefix">Aufnahme %1$d</string>
     <string name="recording_saved">✅ Aufnahme gespeichert</string>
     <string name="stop">Stopp</string>

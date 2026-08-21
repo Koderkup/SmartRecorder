@@ -16,6 +16,8 @@
     <string name="delete_recording_message">سيتم حذف "%1$s" وجميع علاماته الزمنية.</string>
     <string name="important_mark_format">⭐ هام: %1$s</string>
     <string name="recording_status">🔴 التسجيل قيد التقدم</string>
+    <string name="ready_to_record">جاهز للتسجيل</string>
+    <string name="timer_zero">٠٠:٠٠</string>
     <string name="recording_name_prefix">تسجيل %1$d</string>
     <string name="recording_saved">✅ تم حفظ التسجيل</string>
     <string name="stop">إيقاف</string>

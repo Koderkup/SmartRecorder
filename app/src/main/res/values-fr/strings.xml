@@ -16,6 +16,8 @@
     <string name="delete_recording_message">"%1$s" et tous ses codes temporels seront supprimés.</string>
     <string name="important_mark_format">⭐ Important : %1$s</string>
     <string name="recording_status">🔴 Enregistrement en cours</string>
+    <string name="ready_to_record">Prêt à enregistrer</string>
+    <string name="timer_zero">00:00</string>
     <string name="recording_name_prefix">Enregistrement %1$d</string>
     <string name="recording_saved">✅ Enregistrement sauvegardé</string>
     <string name="stop">Arrêter</string>

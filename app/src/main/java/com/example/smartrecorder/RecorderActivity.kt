@@ -160,6 +160,7 @@ class RecorderActivity : AppCompatActivity() {
         if (service.isRecording()) {
             recording = true
             startElapsed = service.startElapsed
+            projectId = service.projectId
             
             startButton.isEnabled = false
             importantButton.isEnabled = true
@@ -168,6 +169,12 @@ class RecorderActivity : AppCompatActivity() {
             status.text = getString(R.string.recording_status)
             updateTimer()
             refreshMarkers()
+        } else {
+            status.text = getString(R.string.ready_to_record)
+            timer.text = getString(R.string.timer_zero)
+            startButton.isEnabled = true
+            importantButton.isEnabled = false
+            stopButton.isEnabled = false
         }
     }
 
@@ -295,7 +302,7 @@ class RecorderActivity : AppCompatActivity() {
                 RecordingService::class.java
             ).setAction(
                 RecordingService.ACTION_START
-            )
+            ).putExtra(RecordingService.EXTRA_PROJECT_ID, projectId)
 
         ContextCompat.startForegroundService(
             this,
@@ -353,6 +360,8 @@ class RecorderActivity : AppCompatActivity() {
             intent.getStringExtra(
                 RecordingService.EXTRA_FILE_PATH
             ) ?: return
+            
+        val id = intent.getLongExtra(RecordingService.EXTRA_PROJECT_ID, projectId)
 
         val duration =
             intent.getLongExtra(
@@ -375,7 +384,7 @@ class RecorderActivity : AppCompatActivity() {
             val recordingId =
                 db.dao().insertRecording(
                     Recording(
-                        projectId = projectId,
+                        projectId = id,
                         name =
                             getString(R.string.recording_name_prefix, System.currentTimeMillis()),
                         filePath = filePath,

@@ -16,6 +16,8 @@
     <string name="delete_recording_message">«%1$s» и все её таймкоды будут удалены.</string>
     <string name="important_mark_format">⭐ Важно: %1$s</string>
     <string name="recording_status">🔴 Идет запись</string>
+    <string name="ready_to_record">Готов к записи</string>
+    <string name="timer_zero">00:00</string>
     <string name="recording_name_prefix">Запись %1$d</string>
     <string name="recording_saved">✅ Запись сохранена</string>
     <string name="stop">Стоп</string>
