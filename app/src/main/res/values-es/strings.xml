@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">SmartRecorder</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">¿Eliminar el proyecto?</string>
+    <string name="delete_project_message">"%1$s" y todas sus entradas serán eliminadas.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+    <string name="new_project_title">Nuevo proyecto</string>
+    <string name="new_project_hint">Nombre del proyecto</string>
+    <string name="create">Crear</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">¿Eliminar marca de tiempo?</string>
+    <string name="delete_marker_message">El momento %1$s será eliminado.</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">¿Eliminar grabación?</string>
+    <string name="delete_recording_message">"%1$s" y todas sus marcas de tiempo serán eliminadas.</string>
+    <string name="important_mark_format">⭐ Importante: %1$s</string>
+    <string name="recording_status">🔴 Grabando</string>
+    <string name="recording_name_prefix">Grabación %1$d</string>
+    <string name="recording_saved">✅ Grabación guardada</string>
+    <string name="stop">Detener</string>
+    <string name="start_recording">INICIAR GRABACIÓN</string>
+    <string name="important">IMPORTANTE</string>
+    <string name="rename_marker_title">Renombrar marca de tiempo</string>
+    <string name="marker_label_hint">Etiqueta</string>
+    <string name="save">Guardar</string>
+    <string name="marker_list_header">⭐ Marcas de tiempo</string>
+    <string name="rename_recording_title">Renombrar grabación</string>
+    <string name="recording_name_hint">Nombre de la grabación</string>
+    <string name="rename_project_title">Renombrar proyecto</string>
+    <string name="project_name_hint">Nombre del proyecto</string>
+    <string name="return_btn">Volver</string>
+</resources>

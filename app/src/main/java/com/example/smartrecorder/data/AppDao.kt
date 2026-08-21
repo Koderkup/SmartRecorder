@@ -16,4 +16,10 @@ interface AppDao {
     @Query("SELECT * FROM markers WHERE recordingId=:id ORDER BY positionMs") suspend fun markers(id: Long): List<Marker>
     @Query("DELETE FROM markers WHERE id=:id") suspend fun deleteMarker(id: Long)
     @Query("DELETE FROM markers WHERE recordingId=:id") suspend fun deleteMarkersForRecording(id: Long)
+
+    @Query("UPDATE markers SET label=:label WHERE id=:id") suspend fun updateMarkerLabel(id: Long, label: String)
+
+    @Query("UPDATE recordings SET name=:name WHERE id=:id") suspend fun updateRecordingName(id: Long, name: String)
+
+    @Query("UPDATE projects SET name=:name WHERE id=:id") suspend fun updateProjectName(id: Long, name: String)
 }

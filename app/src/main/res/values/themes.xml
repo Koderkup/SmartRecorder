@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#6750A4</item>
-        <item name="colorPrimaryDark">#4F378B</item>
-        <item name="colorAccent">#6750A4</item>
-        <item name="android:colorAccent">#6750A4</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:statusBarColor">#4F378B</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="colorSecondary">#625b71</item>
+        <item name="colorTertiary">#7d5260</item>
+        <item name="android:statusBarColor">#6750A4</item>
     </style>
 </resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">المسجل الذكي</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">حذف المشروع؟</string>
+    <string name="delete_project_message">سيتم حذف "%1$s" وجميع الإدخالات الموجودة بداخله.</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="new_project_title">مشروع جديد</string>
+    <string name="new_project_hint">اسم المشروع</string>
+    <string name="create">إنشاء</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">حذف العلامة الزمنية؟</string>
+    <string name="delete_marker_message">سيتم حذف اللحظة %1$s.</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">حذف التسجيل الصوتي؟</string>
+    <string name="delete_recording_message">سيتم حذف "%1$s" وجميع علاماته الزمنية.</string>
+    <string name="important_mark_format">⭐ هام: %1$s</string>
+    <string name="recording_status">🔴 التسجيل قيد التقدم</string>
+    <string name="recording_name_prefix">تسجيل %1$d</string>
+    <string name="recording_saved">✅ تم حفظ التسجيل</string>
+    <string name="stop">إيقاف</string>
+    <string name="start_recording">بدء التسجيل</string>
+    <string name="important">هام</string>
+    <string name="rename_marker_title">إعادة تسمية العلامة</string>
+    <string name="marker_label_hint">تسمية العلامة</string>
+    <string name="save">حفظ</string>
+    <string name="marker_list_header">⭐ العلامات الزمنية</string>
+    <string name="rename_recording_title">إعادة تسمية التسجيل</string>
+    <string name="recording_name_hint">اسم التسجيل</string>
+    <string name="rename_project_title">إعادة تسمية المشروع</string>
+    <string name="project_name_hint">اسم المشروع</string>
+    <string name="return_btn">عودة</string>
+</resources>

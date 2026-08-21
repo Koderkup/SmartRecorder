@@ -9,6 +9,14 @@ import java.io.File
 
 class RecordingService : Service() {
 
+    data class MarkerData(val positionMs: Long, var label: String? = null)
+
+    inner class LocalBinder : Binder() {
+        fun getService(): RecordingService = this@RecordingService
+    }
+
+    private val binder = LocalBinder()
+
     companion object {
         const val ACTION_START = "com.example.smartrecorder.START"
         const val ACTION_STOP = "com.example.smartrecorder.STOP"
@@ -22,9 +30,20 @@ class RecordingService : Service() {
     }
 
     private var recorder: MediaRecorder? = null
-    private var startElapsed = 0L
+    var startElapsed = 0L
+        private set
     private var filePath: String? = null
-    private val markers = mutableListOf<Long>()
+    private val markers = mutableListOf<MarkerData>()
+
+    fun getMarkers(): List<MarkerData> = markers
+
+    fun updateMarkerLabel(position: Int, label: String) {
+        if (position in markers.indices) {
+            markers[position].label = label
+        }
+    }
+
+    fun isRecording() = recorder != null
 
     override fun onCreate() {
         super.onCreate()
@@ -84,7 +103,7 @@ class RecordingService : Service() {
         val position =
             SystemClock.elapsedRealtime() - startElapsed
 
-        markers.add(position)
+        markers.add(MarkerData(position))
 
         val intent =
             Intent(RecorderActivity.ACTION_MARKED).apply {
@@ -119,7 +138,12 @@ class RecordingService : Service() {
                     setPackage(packageName)
                     putExtra(EXTRA_FILE_PATH, path)
                     putExtra("duration", duration)
-                    putExtra("markers", markers.toLongArray())
+                    
+                    val positions = markers.map { it.positionMs }.toLongArray()
+                    val labels = markers.map { it.label ?: "" }.toTypedArray()
+                    
+                    putExtra("markers_positions", positions)
+                    putExtra("markers_labels", labels)
                 }
 
             sendBroadcast(intent)
@@ -148,13 +172,13 @@ class RecordingService : Service() {
             this,
             CHANNEL_ID
         )
-            .setContentTitle("Smart Recorder")
-            .setContentText("🔴 Идёт запись")
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.recording_status))
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
             .addAction(
                 android.R.drawable.ic_media_pause,
-                "Остановить",
+                getString(R.string.stop),
                 stopPending
             )
             .build()
@@ -165,7 +189,7 @@ class RecordingService : Service() {
         val channel =
             NotificationChannel(
                 CHANNEL_ID,
-                "Запись",
+                getString(R.string.recording_status),
                 NotificationManager.IMPORTANCE_LOW
             )
 
@@ -174,7 +198,7 @@ class RecordingService : Service() {
         ).createNotificationChannel(channel)
     }
 
-    override fun onBind(intent: Intent?) = null
+    override fun onBind(intent: Intent?) = binder
 
     override fun onDestroy() {
 

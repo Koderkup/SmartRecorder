@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.*
 import android.content.pm.PackageManager
 import android.os.*
+import android.view.Gravity
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -11,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.smartrecorder.data.*
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class RecorderActivity : AppCompatActivity() {
 
@@ -37,6 +39,24 @@ class RecorderActivity : AppCompatActivity() {
     private lateinit var startButton: Button
     private lateinit var importantButton: Button
     private lateinit var stopButton: Button
+    private lateinit var markersContainer: LinearLayout
+
+    private var recordingService: RecordingService? = null
+    private var bound = false
+
+    private val connection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+            val binder = service as RecordingService.LocalBinder
+            recordingService = binder.getService()
+            bound = true
+            checkServiceState()
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            bound = false
+            recordingService = null
+        }
+    }
 
     private val receiver =
         object : BroadcastReceiver() {
@@ -57,7 +77,9 @@ class RecorderActivity : AppCompatActivity() {
                             )
 
                         status.text =
-                            "⭐ Важно: ${format(ms)}"
+                            getString(R.string.important_mark_format, format(ms))
+                        
+                        refreshMarkers()
                     }
 
                     ACTION_FINISHED -> {
@@ -91,6 +113,9 @@ class RecorderActivity : AppCompatActivity() {
         startButton = findViewById(R.id.startButton)
         importantButton = findViewById(R.id.importantButton)
         stopButton = findViewById(R.id.stopButton)
+        markersContainer = findViewById(R.id.markersContainer)
+
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         importantButton.isEnabled = false
         stopButton.isEnabled = false
@@ -116,14 +141,84 @@ class RecorderActivity : AppCompatActivity() {
             )
         }
 
-        registerReceiver(
+        ContextCompat.registerReceiver(
+            this,
             receiver,
             IntentFilter().apply {
                 addAction(ACTION_MARKED)
                 addAction(ACTION_FINISHED)
             },
-            RECEIVER_NOT_EXPORTED
+            ContextCompat.RECEIVER_NOT_EXPORTED
         )
+
+        val intent = Intent(this, RecordingService::class.java)
+        bindService(intent, connection, BIND_AUTO_CREATE)
+    }
+
+    private fun checkServiceState() {
+        val service = recordingService ?: return
+        if (service.isRecording()) {
+            recording = true
+            startElapsed = service.startElapsed
+            
+            startButton.isEnabled = false
+            importantButton.isEnabled = true
+            stopButton.isEnabled = true
+            
+            status.text = getString(R.string.recording_status)
+            updateTimer()
+            refreshMarkers()
+        }
+    }
+
+    private fun refreshMarkers() {
+        val service = recordingService ?: return
+        markersContainer.removeAllViews()
+        service.getMarkers().forEachIndexed { index, marker ->
+            addMarkerView(index, marker)
+        }
+    }
+
+    private fun addMarkerView(index: Int, marker: RecordingService.MarkerData) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, 8, 0, 8)
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val label = marker.label ?: format(marker.positionMs)
+        val textView = TextView(this).apply {
+            this.text = getString(R.string.marker_item_format, label)
+            textSize = 16f
+        }
+
+        val renameBtn = Button(this, null, androidx.appcompat.R.attr.borderlessButtonStyle).apply {
+            text = "✏️"
+            setOnClickListener {
+                confirmRenameMarker(index, marker)
+            }
+        }
+
+        row.addView(textView, LinearLayout.LayoutParams(0, -2, 1f))
+        row.addView(renameBtn, LinearLayout.LayoutParams(-2, -2))
+        markersContainer.addView(row)
+    }
+
+    private fun confirmRenameMarker(index: Int, marker: RecordingService.MarkerData) {
+        val input = EditText(this)
+        input.hint = getString(R.string.marker_label_hint)
+        input.setText(marker.label ?: "")
+
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle(R.string.rename_marker_title)
+            .setView(input)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.save) { _, _ ->
+                val newLabel = input.text.toString().trim()
+                recordingService?.updateMarkerLabel(index, newLabel)
+                refreshMarkers()
+            }
+            .show()
     }
 
     private fun checkPermissions() {
@@ -214,7 +309,7 @@ class RecorderActivity : AppCompatActivity() {
         importantButton.isEnabled = true
         stopButton.isEnabled = true
 
-        status.text = "🔴 Идёт запись"
+        status.text = getString(R.string.recording_status)
 
         updateTimer()
     }
@@ -250,9 +345,7 @@ class RecorderActivity : AppCompatActivity() {
         startService(intent)
     }
 
-    private fun saveFinishedRecording(
-        intent: Intent
-    ) {
+    private fun saveFinishedRecording(intent: Intent) {
 
         recording = false
 
@@ -267,10 +360,15 @@ class RecorderActivity : AppCompatActivity() {
                 0
             )
 
-        val markers =
+        val positions =
             intent.getLongArrayExtra(
-                "markers"
+                "markers_positions"
             ) ?: longArrayOf()
+        
+        val labels = 
+            intent.getStringArrayExtra(
+                "markers_labels"
+            ) ?: arrayOf()
 
         lifecycleScope.launch {
 
@@ -279,28 +377,28 @@ class RecorderActivity : AppCompatActivity() {
                     Recording(
                         projectId = projectId,
                         name =
-                            "Запись " +
-                                    System.currentTimeMillis(),
+                            getString(R.string.recording_name_prefix, System.currentTimeMillis()),
                         filePath = filePath,
                         duration = duration
                     )
                 )
 
-            markers.forEach { position ->
+            positions.forEachIndexed { i, position ->
 
                 db.dao().insertMarker(
                     Marker(
                         recordingId =
                             recordingId,
                         positionMs =
-                            position
+                            position,
+                        label = if (labels.size > i && labels[i].isNotEmpty()) labels[i] else null
                     )
                 )
             }
 
             Toast.makeText(
                 this@RecorderActivity,
-                "✅ Запись сохранена",
+                R.string.recording_saved,
                 Toast.LENGTH_SHORT
             ).show()
 
@@ -317,6 +415,7 @@ class RecorderActivity : AppCompatActivity() {
         return if (s >= 3600) {
 
             String.format(
+                Locale.getDefault(),
                 "%02d:%02d:%02d",
                 s / 3600,
                 (s % 3600) / 60,
@@ -326,6 +425,7 @@ class RecorderActivity : AppCompatActivity() {
         } else {
 
             String.format(
+                Locale.getDefault(),
                 "%02d:%02d",
                 s / 60,
                 s % 60
@@ -333,11 +433,21 @@ class RecorderActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
     override fun onDestroy() {
 
         try {
             unregisterReceiver(receiver)
         } catch (_: Exception) {
+        }
+        
+        if (bound) {
+            unbindService(connection)
+            bound = false
         }
 
         super.onDestroy()

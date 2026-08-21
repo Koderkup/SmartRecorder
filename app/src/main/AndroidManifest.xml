@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ========== РАЗРЕШЕНИЯ ========== -->
+    <!-- ========== permissions ========== -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
@@ -19,7 +19,7 @@
         android:theme="@style/AppTheme"
         tools:targetApi="31">
 
-        <!-- ========== ГЛАВНАЯ АКТИВНОСТЬ ========== -->
+        <!-- ========== main activities ========== -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -32,23 +32,23 @@
             </intent-filter>
         </activity>
 
-        <!-- ========== ДРУГИЕ АКТИВНОСТИ ========== -->
+        <!-- ========== other activities ========== -->
         <activity
             android:name=".ProjectActivity"
             android:exported="false"
-            android:label="Проекты" />
+            android:label="Projects" />
 
         <activity
             android:name=".RecorderActivity"
             android:exported="false"
-            android:label="Запись" />
+            android:label="Record" />
 
         <activity
             android:name=".PlayerActivity"
             android:exported="false"
-            android:label="Плеер" />
+            android:label="Player" />
 
-        <!-- ========== СЕРВИС ЗАПИСИ ========== -->
+        <!-- ========== recorder service ========== -->
         <service
             android:name=".RecordingService"
             android:exported="false"

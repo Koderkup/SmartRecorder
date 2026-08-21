@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Умный Диктофон</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">Удалить проект?</string>
+    <string name="delete_project_message">«%1$s» и все записи внутри него будут удалены.</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="new_project_title">Новый проект</string>
+    <string name="new_project_hint">Название проекта</string>
+    <string name="create">Создать</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">Удалить таймкод?</string>
+    <string name="delete_marker_message">Момент %1$s будет удален.</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">Удалить запись?</string>
+    <string name="delete_recording_message">«%1$s» и все её таймкоды будут удалены.</string>
+    <string name="important_mark_format">⭐ Важно: %1$s</string>
+    <string name="recording_status">🔴 Идет запись</string>
+    <string name="recording_name_prefix">Запись %1$d</string>
+    <string name="recording_saved">✅ Запись сохранена</string>
+    <string name="stop">Стоп</string>
+    <string name="start_recording">НАЧАТЬ ЗАПИСЬ</string>
+    <string name="important">ВАЖНО</string>
+    <string name="rename_marker_title">Переименовать таймкод</string>
+    <string name="marker_label_hint">Название таймкода</string>
+    <string name="save">Сохранить</string>
+    <string name="marker_list_header">⭐ Таймкоды</string>
+    <string name="rename_recording_title">Переименовать запись</string>
+    <string name="recording_name_hint">Название записи</string>
+    <string name="rename_project_title">Переименовать проект</string>
+    <string name="project_name_hint">Название проекта</string>
+    <string name="return_btn">Вернуться</string>
+</resources>

@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">SmartRecorder</string>
+    <string name="project_item_format">📁 %1$s</string>
+    <string name="delete_project_title">Delete the project?</string>
+    <string name="delete_project_message">"%1$s" and all entries inside it will be deleted.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="new_project_title">New project</string>
+    <string name="new_project_hint">Project name</string>
+    <string name="create">Create</string>
+    <string name="marker_item_format">⭐ %1$s</string>
+    <string name="delete_marker_title">Remove timecode?</string>
+    <string name="delete_marker_message">Moment %1$s will be deleted.</string>
+    <string name="recording_item_format">🎙️ %1$s\n%2$s</string>
+    <string name="delete_recording_title">Delete audio recording?</string>
+    <string name="delete_recording_message">"%1$s" and all its timecodes will be removed.</string>
+    <string name="important_mark_format">⭐ Important: %1$s</string>
+    <string name="recording_status">🔴 Recording in progress</string>
+    <string name="recording_name_prefix">Recording %1$d</string>
+    <string name="recording_saved">✅ Recording Saved</string>
+    <string name="stop">Stop</string>
+    <string name="start_recording">START RECORDING</string>
+    <string name="important">IMPORTANT</string>
+    <string name="rename_marker_title">Rename Timecode</string>
+    <string name="marker_label_hint">Timecode label</string>
+    <string name="save">Save</string>
+    <string name="marker_list_header">⭐ Timecodes</string>
+    <string name="rename_recording_title">Rename Recording</string>
+    <string name="recording_name_hint">Recording name</string>
+    <string name="rename_project_title">Rename Project</string>
+    <string name="project_name_hint">Project name</string>
+    <string name="return_btn">Return</string>
 </resources>
