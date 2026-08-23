@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Градиентный фон -->
+    <item>
+        <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <gradient
+                android:startColor="#D0BCFF"
+                android:endColor="#6750A4"
+                android:angle="135"
+                android:type="linear" />
+            <corners android:radius="0dp" />
+        </shape>
+    </item>
+</layer-list>

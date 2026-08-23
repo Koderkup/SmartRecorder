@@ -33,4 +33,10 @@
     <string name="return_btn">戻る</string>
     <string name="timer_zero">00:00</string>
     <string name="recording_fab_format">● %1$s</string>
+    <string name="nav_theme">テーマ</string>
+    <string name="nav_projects">プロジェクト</string>
+    <string name="nav_recorder">録音</string>
+    <string name="nav_project_single">プロジェクト</string>
+    <string name="nav_recording_active">録音</string>
+    <string name="nav_playing">プレイヤー</string>
 </resources>

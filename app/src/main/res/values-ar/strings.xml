@@ -33,4 +33,10 @@
     <string name="project_name_hint">اسم المشروع</string>
     <string name="return_btn">عودة</string>
     <string name="recording_fab_format">● %1$s</string>
+    <string name="nav_theme">السمات</string>
+    <string name="nav_projects">المشاريع</string>
+    <string name="nav_recorder">تسجيل</string>
+    <string name="nav_project_single">مشروع</string>
+    <string name="nav_recording_active">تسجيل</string>
+    <string name="nav_playing">مشغل</string>
 </resources>

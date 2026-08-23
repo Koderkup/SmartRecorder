@@ -33,4 +33,10 @@
     <string name="project_name_hint">Nombre del proyecto</string>
     <string name="return_btn">Volver</string>
     <string name="recording_fab_format">● %1$s</string>
+    <string name="nav_theme">Tema</string>
+    <string name="nav_projects">Proyectos</string>
+    <string name="nav_recorder">Grabar</string>
+    <string name="nav_project_single">Proyecto</string>
+    <string name="nav_recording_active">Grabar</string>
+    <string name="nav_playing">Reproductor</string>
 </resources>

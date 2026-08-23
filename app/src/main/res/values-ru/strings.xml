@@ -33,4 +33,10 @@
     <string name="project_name_hint">Название проекта</string>
     <string name="return_btn">Вернуться</string>
     <string name="recording_fab_format">● %1$s</string>
+    <string name="nav_theme">Тема</string>
+    <string name="nav_projects">Проекты</string>
+    <string name="nav_recorder">Запись</string>
+    <string name="nav_project_single">Проект</string>
+    <string name="nav_recording_active">Запись</string>
+    <string name="nav_playing">Плеер</string>
 </resources>

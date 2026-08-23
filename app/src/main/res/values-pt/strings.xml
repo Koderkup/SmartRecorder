@@ -33,4 +33,10 @@
     <string name="return_btn">Voltar</string>
     <string name="timer_zero">00:00</string>
     <string name="recording_fab_format">● %1$s</string>
+    <string name="nav_theme">Tema</string>
+    <string name="nav_projects">Projetos</string>
+    <string name="nav_recorder">Gravar</string>
+    <string name="nav_project_single">Projeto</string>
+    <string name="nav_recording_active">Gravar</string>
+    <string name="nav_playing">Reprodutor</string>
 </resources>
