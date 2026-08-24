@@ -5,60 +5,57 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-
+    <!-- Microphone Body -->
     <path
-        android:fillColor="#9A7BC2"
-        android:pathData="M54,54m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0"/>
-
-
-    <path
-        android:pathData="M54,28
-            C49.6,28 46,31.6 46,36
-            L46,46
-            L62,46
-            L62,36
-            C62,31.6 58.4,28 54,28 Z"
+        android:pathData="M54,30
+            C50,30 46.5,33.5 46.5,37.5
+            L46.5,47.5
+            L61.5,47.5
+            L61.5,37.5
+            C61.5,33.5 58,30 54,30 Z"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
-        android:fillColor="#00000000"/>
-
-
-    <path
-        android:pathData="M42,48 L46,48
-            C46,52.4 49.6,56 54,56
-            C58.4,56 62,52.4 62,48
-            L66,48
-            L66,53
-            C66,59.6 60.6,65 54,65
-            C47.4,65 42,59.6 42,53 Z"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
-        android:fillColor="#00000000"/>
-
-
-    <path
-        android:pathData="M54,65 L54,71"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
         android:strokeLineCap="round"/>
 
-
+    <!-- Microphone Cup -->
     <path
-        android:pathData="M48,71 L60,71"
+        android:pathData="M42,49 L46.5,49
+            C46.5,53 50,56.5 54,56.5
+            C58,56.5 61.5,53 61.5,49
+            L66,49
+            L66,54
+            C66,60.6 60.6,66 54,66
+            C47.4,66 42,60.6 42,54 Z"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+
+    <!-- Stand -->
+    <path
+        android:pathData="M54,66 L54,73"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
         android:strokeLineCap="round"/>
 
-
     <path
-        android:pathData="M70,40 C72,43 72,47 70,50"
+        android:pathData="M48,73 L60,73"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"/>
+
+    <!-- Sound Waves -->
+    <path
+        android:pathData="M72,42 C74,45 74,51 72,54"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
         android:strokeLineCap="round"/>
     <path
-        android:pathData="M74,35 C78,40 78,50 74,55"
+        android:pathData="M78,37 C82,42 82,54 78,59"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
+        android:strokeWidth="3"
         android:strokeLineCap="round"/>
 
 </vector>

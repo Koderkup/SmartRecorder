@@ -185,11 +185,13 @@ class RecorderActivity : AppCompatActivity() {
         }
 
         val label = marker.label ?: format(marker.positionMs)
-        val textView = TextView(this).apply {
+        val textBtn = com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialButtonTonalStyle).apply {
             layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
             text = getString(R.string.marker_item_format, label)
             textSize = 15f
-            setTextColor(Color.parseColor("#1D1B20"))
+            cornerRadius = 16
+            textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            setPadding(16, 0, 16, 0)
         }
 
         val renameBtn = com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialIconButtonStyle).apply {
@@ -198,7 +200,7 @@ class RecorderActivity : AppCompatActivity() {
             setOnClickListener { confirmRenameMarker(index, marker) }
         }
 
-        row.addView(textView)
+        row.addView(textBtn)
         row.addView(renameBtn)
         card.addView(row)
         markersContainer.addView(card)
