@@ -1,4 +1,4 @@
-package com.example.smartrecorder
+package com.wiserflit.smartrecorder
 
 import android.content.*
 import android.content.res.ColorStateList
@@ -15,8 +15,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
-import com.example.smartrecorder.data.AppDatabase
-import com.example.smartrecorder.data.Recording
+import com.wiserflit.smartrecorder.data.AppDatabase
+import com.wiserflit.smartrecorder.data.Recording
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton

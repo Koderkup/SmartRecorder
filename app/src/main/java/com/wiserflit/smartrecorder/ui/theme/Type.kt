@@ -1,4 +1,4 @@
-package com.example.smartrecorder.ui.theme
+package com.wiserflit.smartrecorder.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

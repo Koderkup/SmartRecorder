@@ -1,4 +1,4 @@
-package com.example.smartrecorder.data
+package com.wiserflit.smartrecorder.data
 import androidx.room.*
 
 @Dao

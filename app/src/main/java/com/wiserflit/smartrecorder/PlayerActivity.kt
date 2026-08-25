@@ -1,6 +1,5 @@
-package com.example.smartrecorder
+package com.wiserflit.smartrecorder
 
-import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.net.Uri
@@ -15,8 +14,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
-import com.example.smartrecorder.data.AppDatabase
-import com.example.smartrecorder.data.Marker
+import com.wiserflit.smartrecorder.data.AppDatabase
+import com.wiserflit.smartrecorder.data.Marker
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.CoroutineScope

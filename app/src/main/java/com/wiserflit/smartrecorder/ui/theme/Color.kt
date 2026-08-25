@@ -1,4 +1,4 @@
-package com.example.smartrecorder.ui.theme
+package com.wiserflit.smartrecorder.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

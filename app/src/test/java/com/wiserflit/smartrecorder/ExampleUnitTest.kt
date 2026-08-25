@@ -1,4 +1,4 @@
-package com.example.smartrecorder
+package com.wiserflit.smartrecorder
 
 import org.junit.Test
 

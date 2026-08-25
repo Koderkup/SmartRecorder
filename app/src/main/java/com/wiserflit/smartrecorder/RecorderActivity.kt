@@ -1,4 +1,4 @@
-package com.example.smartrecorder
+package com.wiserflit.smartrecorder
 
 import android.Manifest
 import android.content.*
@@ -14,7 +14,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.smartrecorder.data.*
+import com.wiserflit.smartrecorder.data.*
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch

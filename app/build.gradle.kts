@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.smartrecorder"
+    namespace = "com.wiserflit.smartrecorder"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.smartrecorder"
+        applicationId = "com.wiserflit.smartrecorder"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

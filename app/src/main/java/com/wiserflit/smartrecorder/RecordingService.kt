@@ -1,4 +1,4 @@
-package com.example.smartrecorder
+package com.wiserflit.smartrecorder
 
 import android.app.*
 import android.content.Intent
@@ -84,7 +84,14 @@ class RecordingService : Service() {
         filePath = file.absolutePath
         markers.clear()
 
-        recorder = MediaRecorder(this).apply {
+        val newRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MediaRecorder(this)
+        } else {
+            @Suppress("DEPRECATION")
+            MediaRecorder()
+        }
+
+        recorder = newRecorder.apply {
             setAudioSource(MediaRecorder.AudioSource.MIC)
             setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
@@ -97,10 +104,18 @@ class RecordingService : Service() {
 
         startElapsed = SystemClock.elapsedRealtime()
 
-        startForeground(
-            NOTIFICATION_ID,
-            buildNotification()
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(
+                NOTIFICATION_ID,
+                buildNotification(),
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            )
+        } else {
+            startForeground(
+                NOTIFICATION_ID,
+                buildNotification()
+            )
+        }
     }
 
     private fun mark() {
@@ -193,17 +208,18 @@ class RecordingService : Service() {
     }
 
     private fun createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel =
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.recording_status),
+                    NotificationManager.IMPORTANCE_LOW
+                )
 
-        val channel =
-            NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.recording_status),
-                NotificationManager.IMPORTANCE_LOW
-            )
-
-        getSystemService(
-            NotificationManager::class.java
-        ).createNotificationChannel(channel)
+            getSystemService(
+                NotificationManager::class.java
+            ).createNotificationChannel(channel)
+        }
     }
 
     override fun onBind(intent: Intent?) = binder
